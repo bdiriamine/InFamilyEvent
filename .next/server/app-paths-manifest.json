@@ -1,0 +1,10 @@
+{
+  "/auth/login/page": "app/auth/login/page.js",
+  "/page": "app/page.js",
+  "/reservations/[id]/page": "app/reservations/[id]/page.js",
+  "/reservations/page": "app/reservations/page.js",
+  "/admin/page": "app/admin/page.js",
+  "/dashboard/hall-manager/page": "app/dashboard/hall-manager/page.js",
+  "/dashboard/hall-manager/availability/page": "app/dashboard/hall-manager/availability/page.js",
+  "/admin/reservations/page": "app/admin/reservations/page.js"
+}

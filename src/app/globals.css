@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&family=Cairo:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-playfair: 'Playfair Display', serif;
+  --font-inter: 'Inter', sans-serif;
+  --font-cairo: 'Cairo', sans-serif;
+  --gold: #f59e0b;
+  --gold-light: #fcd34d;
+  --gold-dark: #d97706;
+  --dark: #1a0a00;
+  --cream: #fef8f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-inter);
+  background-color: var(--cream);
+  color: #1a0a00;
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #fef3c7; }
+::-webkit-scrollbar-thumb { background: #f59e0b; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #d97706; }
+
+/* ── Typography ── */
+.font-display { font-family: var(--font-playfair); }
+.font-arabic  { font-family: var(--font-cairo); }
+
+/* ── Gold gradient text ── */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #92400e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Glass card ── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+/* ── Gold button ── */
+.btn-gold {
+  @apply bg-amber-500 text-white font-semibold px-6 py-3 rounded-xl
+         hover:bg-amber-600 active:scale-95 transition-all duration-200
+         shadow-lg shadow-amber-200 hover:shadow-amber-300;
+}
+
+.btn-gold-outline {
+  @apply border-2 border-amber-500 text-amber-600 font-semibold px-6 py-3 rounded-xl
+         hover:bg-amber-500 hover:text-white active:scale-95 transition-all duration-200;
+}
+
+/* ── Card hover ── */
+.service-card {
+  @apply bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl
+         transition-all duration-300 hover:-translate-y-1 border border-amber-100;
+}
+
+/* ── Section title ── */
+.section-title {
+  @apply font-display text-3xl md:text-4xl font-bold text-amber-900;
+}
+
+/* ── Animate on scroll (initial hidden) ── */
+.anim-hidden {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.anim-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Pattern overlay ── */
+.pattern-bg {
+  background-image:
+    radial-gradient(circle at 25px 25px, rgba(245,158,11,0.08) 2px, transparent 0),
+    radial-gradient(circle at 75px 75px, rgba(245,158,11,0.05) 2px, transparent 0);
+  background-size: 100px 100px;
+}
+
+/* ── Shimmer loading ── */
+.shimmer {
+  background: linear-gradient(90deg, #f3f3f3 25%, #e0e0e0 50%, #f3f3f3 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ── Badge ── */
+.badge {
+  @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold;
+}
+.badge-gold   { @apply badge bg-amber-100 text-amber-700; }
+.badge-green  { @apply badge bg-green-100 text-green-700; }
+.badge-red    { @apply badge bg-red-100 text-red-700; }
+.badge-gray   { @apply badge bg-gray-100 text-gray-600; }
+.badge-blue   { @apply badge bg-blue-100 text-blue-700; }
+
+/* ── Toast overrides ── */
+.toast-gold { background: #f59e0b !important; color: white !important; }
+
+/* ── Moroccan/Tunisian ornament border ── */
+.ornament-border {
+  border-image: repeating-linear-gradient(
+    90deg,
+    #f59e0b 0px, #f59e0b 10px,
+    transparent 10px, transparent 20px
+  ) 2;
+}
+
+/* ── Star rating ── */
+.star { color: #fbbf24; }
+.star-empty { color: #e5e7eb; }
+
+/* ── Input style ── */
+.input-gold {
+  @apply w-full px-4 py-3 rounded-xl border border-amber-200 bg-white
+         focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent
+         text-gray-800 placeholder-gray-400 transition-all duration-200;
+}
+
+/* ── Sidebar nav item ── */
+.nav-item {
+  @apply flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium
+         transition-all duration-200 cursor-pointer;
+}
+.nav-item-active  { @apply bg-amber-500 text-white shadow-md shadow-amber-200; }
+.nav-item-inactive { @apply text-gray-600 hover:bg-amber-50 hover:text-amber-700; }
+
+/* ── Mobile menu overlay ── */
+.mobile-overlay {
+  @apply fixed inset-0 bg-black/50 z-40 lg:hidden;
+  backdrop-filter: blur(2px);
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+}
